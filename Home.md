@@ -83,3 +83,84 @@ Jednotlivé části programu byly postupně upravovány a testovány.
 | `VybratProdukt()` | Výběr produktu uživatelem |
 | `PotvrditNakup()` | Potvrzení nebo zrušení nákupu |
 | `Zaplatit()` | Zpracování platby |
+
+
+---
+
+## 3. Implementace programu
+
+Program je napsán v programovacím jazyce C#. Jednotlivé části programu jsou rozděleny do metod, které zajišťují konkrétní úkoly. Díky tomu je program přehlednější a jednodušší na úpravu.
+
+### 3.1 Datové struktury
+
+Pro uložení produktů a jejich cen používáme dvě jednorozměrná pole.
+
+```csharp
+string[] produkty = { "Voda", "Cola", "Cokolada", "Chipsy" };
+int[] ceny = { 15, 25, 20, 30 };
+```
+
+Pole `produkty` obsahuje názvy produktů a pole `ceny` obsahuje jejich ceny.
+
+Obě pole mají stejné pořadí. Například produkt na indexu 0 je Voda a jeho cena na stejném indexu je 15 Kč.
+
+| Index | Produkt | Cena |
+|---|---|---|
+| 0 | Voda | 15 Kč |
+| 1 | Cola | 25 Kč |
+| 2 | Cokolada | 20 Kč |
+| 3 | Chipsy | 30 Kč |
+
+### 3.2 Hlavní menu
+
+Hlavní menu zobrazuje tři možnosti:
+
+1. Zobrazit nabídku.
+2. Koupit produkt.
+3. Ukončit program.
+
+Pro opakované zobrazování menu používáme cyklus `while`. Výběr uživatele vyhodnocujeme pomocí příkazu `switch`.
+
+### 3.3 Výběr produktu
+
+Výběr produktu zajišťuje metoda `VybratProdukt()`.
+
+Metoda zobrazí nabídku a požádá uživatele o zadání čísla produktu.
+
+Pomocí `int.TryParse()` kontroluje, zda uživatel zadal číslo. Následně ověřuje, zda se číslo nachází v rozsahu nabídky.
+
+Uživatel může zadáním čísla 0 nákup zrušit.
+
+### 3.4 Potvrzení nákupu
+
+Metoda `PotvrditNakup()` umožňuje uživateli rozhodnout, zda chce pokračovat k platbě, nebo nákup zrušit.
+
+Používáme příkaz `switch`:
+- Volba 1 znamená pokračování k platbě.
+- Volba 2 znamená zrušení nákupu.
+
+Metoda vrací hodnotu `true` nebo `false`.
+
+### 3.5 Platba mincemi
+
+Platbu zajišťuje metoda `Zaplatit()`.
+
+Uživatel může vložit mince v hodnotě 1, 2, 5, 10 a 20 Kč.
+
+Proměnná `zaplaceno` uchovává celkovou vloženou částku. Cyklus `while` pokračuje, dokud není dosažena požadovaná cena.
+
+Pokud uživatel zadá 0, platba se zruší a program zobrazí částku, která se vrací.
+
+Pokud uživatel zaplatí více, než produkt stojí, program vypočítá vrácenou částku.
+
+### 3.6 Ošetření chybových vstupů
+
+Program kontroluje vstupy uživatele na několika místech.
+
+Používáme například:
+- `string.IsNullOrWhiteSpace()` pro kontrolu prázdného vstupu.
+- `int.TryParse()` pro kontrolu číselného vstupu.
+- Podmínky pro kontrolu rozsahu čísla produktu.
+- `switch` pro kontrolu povolených možností.
+
+Při nesprávném vstupu program zobrazí chybovou zprávu a umožní uživateli zadat hodnotu znovu.
