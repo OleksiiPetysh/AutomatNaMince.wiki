@@ -164,3 +164,83 @@ Používáme například:
 - `switch` pro kontrolu povolených možností.
 
 Při nesprávném vstupu program zobrazí chybovou zprávu a umožní uživateli zadat hodnotu znovu.
+
+
+---
+
+## 4. Uživatelská příručka a testování
+
+### 4.1 Spuštění programu
+
+Program spustíme v terminálu pomocí příkazu:
+
+```bash
+dotnet run
+```
+
+Po spuštění se zobrazí uvítací zpráva a hlavní menu.
+
+### 4.2 Návod k použití
+
+1. Spusťte program.
+2. V hlavním menu vyberte možnost 1 pro zobrazení nabídky.
+3. Pro nákup vyberte možnost 2.
+4. Zadejte číslo požadovaného produktu.
+5. Zkontrolujte název a cenu produktu.
+6. Potvrďte nákup volbou 1 nebo jej zrušte volbou 2.
+7. Při platbě vkládejte povolené mince: 1, 2, 5, 10 nebo 20 Kč.
+8. Po zaplacení program zobrazí případnou vrácenou částku.
+9. Pro ukončení programu vyberte možnost 3.
+
+### 4.3 Testovací scénáře
+
+Při testování ověřujeme správné fungování programu a jeho reakce na nesprávné vstupy.
+
+| Test | Vstup | Očekávaný výsledek |
+|---|---|---|
+| Zobrazení nabídky | 1 | Zobrazí se produkty a ceny |
+| Zahájení nákupu | 2 | Otevře se výběr produktu |
+| Platný výběr | 1 | Vybere se Voda |
+| Neplatný výběr | 9 | Zobrazí se chybová zpráva |
+| Text místo čísla | abc | Zobrazí se chybová zpráva |
+| Zrušení výběru | 0 | Nákup se zruší |
+| Potvrzení nákupu | 1 | Pokračuje se k platbě |
+| Zrušení nákupu | 2 | Nákup se zruší |
+| Neplatná mince | 7 | Mince je odmítnuta |
+| Zrušení platby | 0 | Vložené peníze se vrátí |
+| Přeplatek | Částka vyšší než cena | Zobrazí se vrácená částka |
+| Ukončení programu | 3 | Program se ukončí |
+
+### 4.4 Ukázka správného průběhu
+
+Příklad nákupu vody za 15 Kč:
+
+```text
+Vybral sis: Voda
+Cena: 15 Kc
+
+1. Pokracovat k platbe
+2. Zrusit nakup
+Vyber moznost: 1
+
+Zbyva zaplatit: 15 Kc
+Vloz minci (1, 2, 5, 10, 20) nebo 0 pro storno: 20
+
+Platba uspesna!
+Vracena castka: 5 Kc
+Dekujeme za nakup!
+```
+
+### 4.5 Ukázka nesprávného vstupu
+
+Pokud uživatel zadá neplatné číslo produktu nebo nepovolenou minci, program zobrazí chybovou zprávu a umožní opakovat zadání.
+
+Příklad:
+
+```text
+Vyber cislo produktu: abc
+Musis zadat cislo!
+Zkus to znovu nebo zadej 0 pro zruseni.
+```
+
+Skutečné snímky obrazovky z testování budou doplněny po ověření programu.
