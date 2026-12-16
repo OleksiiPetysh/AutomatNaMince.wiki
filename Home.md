@@ -381,18 +381,6 @@ Musis zadat cislo!
 Zkus to znovu nebo zadej 0 pro zruseni.
 ```
 
-### 5.4 Dokumentace testování
-
-Do této části budou doplněny skutečné screenshoty z běhu programu.
-
-Doporučené screenshoty:
-
-1. Zobrazení hlavního menu.
-2. Zobrazení nabídky produktů.
-3. Úspěšný nákup a platba.
-4. Chybně zadaný vstup.
-5. Zrušení platby a vrácení peněz.
-
 ---
 
 ## 6. Závěr projektu
