@@ -7,11 +7,11 @@ Cílem projektu je vytvořit jednoduchou konzolovou aplikaci v programovacím ja
 
 Uživatel si může zobrazit nabídku produktů, vybrat požadovaný produkt, potvrdit nákup a zaplatit pomocí mincí. Automat kontroluje správnost vstupů a umožňuje zrušit nákup nebo platbu.
 
-### Cíl projektu
+### 1.1 Cíl projektu
 
 Cílem je vytvořit funkční program, který bude jednoduchý na používání a bude správně reagovat na běžné i nesprávné vstupy uživatele.
 
-### Požadavky na výslednou aplikaci
+### 1.2 Požadavky na výslednou aplikaci
 
 - Zobrazení hlavního menu.
 - Zobrazení nabídky produktů a jejich cen.
@@ -25,9 +25,11 @@ Cílem je vytvořit funkční program, který bude jednoduchý na používání 
 - Výpočet a zobrazení vrácené částky při přeplatku.
 - Možnost opakovaného používání programu.
 
-### Omezení aplikace
+### 1.3 Omezení aplikace
 
-Program je vytvořen jako konzolová simulace. Nepracuje se skutečnými penězi ani fyzickým automatem. Nabídka produktů a jejich ceny jsou předem nastavené v programu.
+Program je vytvořen jako konzolová simulace. Nepracuje se skutečnými penězi ani fyzickým automatem.
+
+Nabídka produktů a jejich ceny jsou předem nastavené v programu.
 
 Aplikace neobsahuje správu skladových zásob ani statistiky prodeje.
 
@@ -35,74 +37,83 @@ Aplikace neobsahuje správu skladových zásob ani statistiky prodeje.
 
 ## 2. Rozbor řešení a plán vývoje
 
-Projekt byl vytvářen postupně. Nejprve vzniklo základní menu a nabídka produktů. Poté byla doplněna možnost nákupu, výběr produktu, potvrzení nákupu a platba mincemi.
-
-Jednotlivé části programu byly postupně upravovány a testovány.
+Projekt byl vytvářen postupně. Nejdříve vznikla základní funkční verze programu a následně byly přidávány další funkce a kontroly vstupů.
 
 ### 2.1 Použité principy programování
 
 | Princip | Využití v projektu |
 |---|---|
-| Proměnné | Ukládání ceny, vložených peněz a volby uživatele |
-| Pole | Ukládání názvů produktů a jejich cen |
-| Podmínky `if` | Kontrola správnosti vstupu |
-| Cyklus `while` | Opakování menu a platby |
-| Cyklus `for` | Zobrazení nabídky produktů |
-| `switch` | Vyhodnocení volby v menu a potvrzení nákupu |
-| Metody | Rozdělení programu na menší části |
-| `TryParse` | Bezpečné převedení textového vstupu na číslo |
+| Proměnné | Ukládání vstupů uživatele a zaplacené částky. |
+| Pole | Uložení názvů produktů a jejich cen. |
+| Podmínky | Kontrola správnosti vstupů a průběhu nákupu. |
+| Cykly | Opakování hlavního menu, výběru produktu a platby. |
+| Metody | Rozdělení programu na menší a přehlednější části. |
+| Switch | Vyhodnocení možností menu a potvrzení nákupu. |
+| TryParse | Bezpečné převádění textového vstupu na číslo. |
 
 ### 2.2 Plán vývoje
 
 | Etapa | Obsah | Stav |
 |---|---|---|
-| 1 | Základní menu a nabídka produktů | Hotovo |
-| 2 | Výběr produktu a platba mincemi | Hotovo |
-| 3 | Potvrzení nákupu a komentáře v kódu | Hotovo |
-| 4 | Úpravy metod a kontrola vstupů | Hotovo |
-| 5 | Závěrečné testování a dokumentace | Probíhá |
+| 1 | Vytvoření základního menu a nabídky produktů. | Dokončeno |
+| 2 | Výběr produktu a platba mincemi. | Dokončeno |
+| 3 | Komentáře a potvrzení nákupu. | Dokončeno |
+| 4 | Úpravy metod, kontrol vstupů a zjednodušení podmínek. | Dokončeno |
+| 5 | Závěrečné testování a dokončení dokumentace. | Probíhá |
 
-### 2.3 Průběh nákupu
+### 2.3 Průběh vývoje
 
-1. Uživatel otevře hlavní menu.
-2. Vybere možnost nákupu.
-3. Zvolí produkt z nabídky.
-4. Program zobrazí název a cenu produktu.
-5. Uživatel potvrdí nebo zruší nákup.
-6. Pokud nákup potvrdí, začne platba.
-7. Program kontroluje vložené mince.
-8. Po zaplacení zobrazí případnou vrácenou částku.
-9. Program se vrátí do hlavního menu.
+Program byl vytvářen postupně. Po každé důležitější změně byla ověřena jeho funkčnost.
 
-### 2.4 Použité metody
+Během vývoje byly opakované části kódu rozděleny do samostatných metod. Bylo také upraveno zpracování vstupů a vyhodnocování jednotlivých možností pomocí konstrukce `switch`.
+
+Jednotlivé změny byly ukládány do GitHub repozitáře pomocí samostatných commitů.
+
+### 2.4 Průběh nákupu
+
+Základní průběh nákupu:
+
+1. Spuštění programu.
+2. Zobrazení hlavního menu.
+3. Výběr možnosti nákupu.
+4. Zobrazení nabídky produktů.
+5. Výběr produktu.
+6. Potvrzení nebo zrušení nákupu.
+7. Vložení mincí.
+8. Kontrola vložených mincí.
+9. Dokončení platby nebo její zrušení.
+10. Zobrazení výsledku a návrat do hlavního menu.
+
+### 2.5 Použité metody
+
+Program obsahuje několik samostatných metod:
 
 | Metoda | Účel |
 |---|---|
-| `ZobrazitChybu()` | Zobrazení chybové zprávy |
-| `ZobrazitNabidku()` | Zobrazení produktů a cen |
-| `VybratProdukt()` | Výběr produktu uživatelem |
-| `PotvrditNakup()` | Potvrzení nebo zrušení nákupu |
-| `Zaplatit()` | Zpracování platby |
-
+| `ZobrazitChybu()` | Zobrazení chybové zprávy červenou barvou. |
+| `ZobrazitNabidku()` | Zobrazení dostupných produktů a jejich cen. |
+| `VybratProdukt()` | Výběr produktu a kontrola zadaného čísla. |
+| `PotvrditNakup()` | Potvrzení nebo zrušení nákupu. |
+| `Zaplatit()` | Zpracování platby, kontrola mincí a výpočet vrácené částky. |
 
 ---
 
 ## 3. Implementace programu
 
-Program je napsán v programovacím jazyce C#. Jednotlivé části programu jsou rozděleny do metod, které zajišťují konkrétní úkoly. Díky tomu je program přehlednější a jednodušší na úpravu.
+Program je vytvořen v jazyce C# jako konzolová aplikace.
 
 ### 3.1 Datové struktury
 
-Pro uložení produktů a jejich cen používáme dvě jednorozměrná pole.
+Pro uložení produktů a jejich cen používáme dvě jednorozměrná pole:
 
 ```csharp
 string[] produkty = { "Voda", "Cola", "Cokolada", "Chipsy" };
 int[] ceny = { 15, 25, 20, 30 };
 ```
 
-Pole `produkty` obsahuje názvy produktů a pole `ceny` obsahuje jejich ceny.
+První pole obsahuje názvy produktů a druhé pole obsahuje jejich ceny.
 
-Obě pole mají stejné pořadí. Například produkt na indexu 0 je Voda a jeho cena na stejném indexu je 15 Kč.
+Obě pole mají stejné pořadí. Díky tomu můžeme pomocí stejného indexu získat název produktu i jeho cenu.
 
 | Index | Produkt | Cena |
 |---|---|---|
@@ -113,134 +124,287 @@ Obě pole mají stejné pořadí. Například produkt na indexu 0 je Voda a jeho
 
 ### 3.2 Hlavní menu
 
-Hlavní menu zobrazuje tři možnosti:
+Hlavní menu umožňuje uživateli vybrat jednu ze tří možností:
 
 1. Zobrazit nabídku.
 2. Koupit produkt.
 3. Ukončit program.
 
-Pro opakované zobrazování menu používáme cyklus `while`. Výběr uživatele vyhodnocujeme pomocí příkazu `switch`.
+Menu je umístěno v cyklu `while`, takže se po dokončení jednotlivých operací znovu zobrazí.
+
+Pro vyhodnocení volby používáme konstrukci `switch`.
+
+```csharp
+switch (volba)
+{
+    case "1":
+        ZobrazitNabidku(produkty, ceny);
+        break;
+
+    case "2":
+        // Zahajeni nakupu
+        break;
+
+    case "3":
+        konec = true;
+        break;
+
+    default:
+        ZobrazitChybu("Neplatna volba!");
+        break;
+}
+```
 
 ### 3.3 Výběr produktu
 
 Výběr produktu zajišťuje metoda `VybratProdukt()`.
 
-Metoda zobrazí nabídku a požádá uživatele o zadání čísla produktu.
+Nejprve se zobrazí nabídka produktů. Uživatel zadá číslo produktu.
 
-Pomocí `int.TryParse()` kontroluje, zda uživatel zadal číslo. Následně ověřuje, zda se číslo nachází v rozsahu nabídky.
+Program kontroluje:
 
-Uživatel může zadáním čísla 0 nákup zrušit.
+- Zda uživatel zadal číslo.
+- Zda číslo odpovídá některému produktu.
+- Zda uživatel nezvolil možnost zrušení nákupu.
+
+Pro kontrolu číselného vstupu používáme `int.TryParse()`.
+
+Pokud je vstup nesprávný, program zobrazí chybovou zprávu a umožní uživateli zadat hodnotu znovu.
+
+Při zrušení výběru metoda vrátí hodnotu `-1`.
 
 ### 3.4 Potvrzení nákupu
 
-Metoda `PotvrditNakup()` umožňuje uživateli rozhodnout, zda chce pokračovat k platbě, nebo nákup zrušit.
+Po výběru produktu program zobrazí jeho název a cenu.
 
-Používáme příkaz `switch`:
-- Volba 1 znamená pokračování k platbě.
-- Volba 2 znamená zrušení nákupu.
+Uživatel má dvě možnosti:
 
-Metoda vrací hodnotu `true` nebo `false`.
+- 1 – pokračovat k platbě.
+- 2 – zrušit nákup.
+
+Metoda `PotvrditNakup()` používá cyklus `while` a konstrukci `switch`.
+
+Metoda vrací hodnotu `true`, pokud uživatel chce pokračovat, nebo `false`, pokud chce nákup zrušit.
 
 ### 3.5 Platba mincemi
 
 Platbu zajišťuje metoda `Zaplatit()`.
 
-Uživatel může vložit mince v hodnotě 1, 2, 5, 10 a 20 Kč.
+Automat přijímá následující mince:
 
-Proměnná `zaplaceno` uchovává celkovou vloženou částku. Cyklus `while` pokračuje, dokud není dosažena požadovaná cena.
+- 1 Kč
+- 2 Kč
+- 5 Kč
+- 10 Kč
+- 20 Kč
 
-Pokud uživatel zadá 0, platba se zruší a program zobrazí částku, která se vrací.
+Program si ukládá celkovou vloženou částku do proměnné `zaplaceno`.
 
-Pokud uživatel zaplatí více, než produkt stojí, program vypočítá vrácenou částku.
+```csharp
+int zaplaceno = 0;
+```
 
-### 3.6 Ošetření chybových vstupů
+Platba probíhá v cyklu `while`, který pokračuje, dokud vložená částka nedosáhne ceny produktu.
 
-Program kontroluje vstupy uživatele na několika místech.
+Při každém kroku program zobrazí, kolik peněz ještě zbývá zaplatit.
+
+Pokud uživatel vloží nepovolenou minci, program zobrazí chybovou zprávu a požádá o nový vstup.
+
+Zadáním čísla 0 může uživatel platbu zrušit. Program následně zobrazí částku, kterou vrací.
+
+Pokud uživatel zaplatí více, než je cena produktu, automat vypočítá přeplatek:
+
+```csharp
+zaplaceno - cena
+```
+
+Po úspěšném dokončení platby program zobrazí potvrzení nákupu a vrácenou částku.
+
+### 3.6 Ošetření chybných vstupů
+
+Kontrola vstupů je důležitou součástí programu.
 
 Používáme například:
-- `string.IsNullOrWhiteSpace()` pro kontrolu prázdného vstupu.
-- `int.TryParse()` pro kontrolu číselného vstupu.
-- Podmínky pro kontrolu rozsahu čísla produktu.
-- `switch` pro kontrolu povolených možností.
 
-Při nesprávném vstupu program zobrazí chybovou zprávu a umožní uživateli zadat hodnotu znovu.
+- `string.IsNullOrWhiteSpace()` – kontrola prázdného vstupu.
+- `int.TryParse()` – kontrola, zda lze vstup převést na celé číslo.
+- Podmínky `if` – kontrola rozsahu a správnosti hodnot.
+- `switch` – vyhodnocení jednotlivých možností.
 
+Při nesprávném zadání program nespadne, ale zobrazí chybovou zprávu a umožní uživateli pokračovat.
+
+### 3.7 Opakované používání programu
+
+Hlavní menu je umístěno v cyklu `while`.
+
+Díky tomu může uživatel po dokončení nebo zrušení nákupu pokračovat v používání automatu.
+
+Program se ukončí až po výběru možnosti 3.
 
 ---
 
-## 4. Uživatelská příručka a testování
+## 4. Uživatelská příručka
 
 ### 4.1 Spuštění programu
 
-Program spustíme v terminálu pomocí příkazu:
+Program spustíme ve Visual Studio Code pomocí příkazu:
 
 ```bash
 dotnet run
 ```
 
-Po spuštění se zobrazí uvítací zpráva a hlavní menu.
+Po spuštění se zobrazí uvítací zpráva a hlavní menu automatu.
 
-### 4.2 Návod k použití
+### 4.2 Hlavní menu
 
-1. Spusťte program.
-2. V hlavním menu vyberte možnost 1 pro zobrazení nabídky.
-3. Pro nákup vyberte možnost 2.
-4. Zadejte číslo požadovaného produktu.
-5. Zkontrolujte název a cenu produktu.
-6. Potvrďte nákup volbou 1 nebo jej zrušte volbou 2.
-7. Při platbě vkládejte povolené mince: 1, 2, 5, 10 nebo 20 Kč.
-8. Po zaplacení program zobrazí případnou vrácenou částku.
-9. Pro ukončení programu vyberte možnost 3.
+Uživatel má na výběr tři možnosti:
 
-### 4.3 Testovací scénáře
+1. Zobrazit nabídku – zobrazí dostupné produkty a jejich ceny.
+2. Koupit produkt – zahájí výběr produktu a nákup.
+3. Konec – ukončí program.
 
-Při testování ověřujeme správné fungování programu a jeho reakce na nesprávné vstupy.
+### 4.3 Výběr produktu
+
+Po zvolení možnosti nákupu se zobrazí nabídka:
+
+| Číslo | Produkt | Cena |
+|---|---|---|
+| 1 | Voda | 15 Kč |
+| 2 | Cola | 25 Kč |
+| 3 | Cokolada | 20 Kč |
+| 4 | Chipsy | 30 Kč |
+
+Uživatel zadá číslo požadovaného produktu.
+
+Zadáním čísla 0 může nákup zrušit.
+
+### 4.4 Potvrzení nákupu
+
+Po výběru produktu program zobrazí jeho název a cenu.
+
+Uživatel může pokračovat k platbě nebo nákup zrušit.
+
+### 4.5 Platba mincemi
+
+Automat přijímá mince v hodnotě 1, 2, 5, 10 a 20 Kč.
+
+Program průběžně zobrazuje, kolik peněz ještě zbývá zaplatit.
+
+Zadáním čísla 0 lze platbu zrušit. V takovém případě program zobrazí vracenou částku.
+
+Při úspěšné platbě program vypočítá případný přeplatek a zobrazí potvrzení nákupu.
+
+### 4.6 Ukončení programu
+
+Program ukončíme výběrem možnosti 3 v hlavním menu.
+
+---
+
+## 5. Testování programu
+
+Program je potřeba ověřit pomocí různých vstupů, aby bylo možné zkontrolovat správnost jeho funkcí.
+
+### 5.1 Testovací scénáře
 
 | Test | Vstup | Očekávaný výsledek |
 |---|---|---|
-| Zobrazení nabídky | 1 | Zobrazí se produkty a ceny |
-| Zahájení nákupu | 2 | Otevře se výběr produktu |
-| Platný výběr | 1 | Vybere se Voda |
-| Neplatný výběr | 9 | Zobrazí se chybová zpráva |
-| Text místo čísla | abc | Zobrazí se chybová zpráva |
-| Zrušení výběru | 0 | Nákup se zruší |
-| Potvrzení nákupu | 1 | Pokračuje se k platbě |
-| Zrušení nákupu | 2 | Nákup se zruší |
-| Neplatná mince | 7 | Mince je odmítnuta |
-| Zrušení platby | 0 | Vložené peníze se vrátí |
-| Přeplatek | Částka vyšší než cena | Zobrazí se vrácená částka |
-| Ukončení programu | 3 | Program se ukončí |
+| Zobrazení nabídky | 1 | Zobrazí se všechny produkty a ceny. |
+| Zahájení nákupu | 2 | Zobrazí se nabídka produktů. |
+| Platný výběr | 1 | Vybere se voda. |
+| Neplatný výběr | abc | Zobrazí se chybová zpráva. |
+| Číslo mimo rozsah | 8 | Zobrazí se chybová zpráva. |
+| Zrušení výběru | 0 | Nákup se zruší. |
+| Potvrzení nákupu | 1 | Program pokračuje k platbě. |
+| Zrušení nákupu | 2 | Nákup se zruší. |
+| Platná mince | 10 | Částka se přičte k zaplaceným penězům. |
+| Neplatná mince | 3 | Zobrazí se chybová zpráva. |
+| Zrušení platby | 0 | Platba se zruší a peníze se vrátí. |
+| Přeplatek | Vložení vyšší částky | Program vypočítá vrácenou částku. |
+| Prázdný vstup | Enter | Zobrazí se chybová zpráva. |
+| Ukončení programu | 3 | Program se ukončí. |
 
-### 4.4 Ukázka správného průběhu
+### 5.2 Příklad běžného průběhu
 
 Příklad nákupu vody za 15 Kč:
 
 ```text
+Vitejte v automatu na mince!
+
+==============================
+       AUTOMAT NA MINCE
+==============================
+
+1. Zobrazit nabidku
+2. Koupit produkt
+3. Konec
+
+Vyber moznost: 2
+
+--- NABIDKA ---
+
+1. Voda - 15 Kc
+2. Cola - 25 Kc
+3. Cokolada - 20 Kc
+4. Chipsy - 30 Kc
+
+Vyber cislo produktu: 1
+
 Vybral sis: Voda
 Cena: 15 Kc
 
 1. Pokracovat k platbe
 2. Zrusit nakup
+
 Vyber moznost: 1
 
 Zbyva zaplatit: 15 Kc
-Vloz minci (1, 2, 5, 10, 20) nebo 0 pro storno: 20
+Vloz minci: 10
+
+Zbyva zaplatit: 5 Kc
+Vloz minci: 5
 
 Platba uspesna!
-Vracena castka: 5 Kc
+Vracena castka: 0 Kc
 Dekujeme za nakup!
 ```
 
-### 4.5 Ukázka nesprávného vstupu
+### 5.3 Příklad chybného vstupu
 
-Pokud uživatel zadá neplatné číslo produktu nebo nepovolenou minci, program zobrazí chybovou zprávu a umožní opakovat zadání.
+Pokud uživatel zadá neplatný vstup, program zobrazí chybovou zprávu a umožní opakovat zadání.
 
 Příklad:
 
 ```text
 Vyber cislo produktu: abc
+
 Musis zadat cislo!
 Zkus to znovu nebo zadej 0 pro zruseni.
 ```
 
-Skutečné snímky obrazovky z testování budou doplněny po ověření programu.
+### 5.4 Dokumentace testování
+
+Do této části budou doplněny skutečné screenshoty z běhu programu.
+
+Doporučené screenshoty:
+
+1. Zobrazení hlavního menu.
+2. Zobrazení nabídky produktů.
+3. Úspěšný nákup a platba.
+4. Chybně zadaný vstup.
+5. Zrušení platby a vrácení peněz.
+
+---
+
+## 6. Závěr projektu
+
+Cílem projektu bylo vytvořit konzolovou aplikaci v jazyce C#, která simuluje automat na mince.
+
+Program umožňuje zobrazit nabídku produktů, vybrat produkt, potvrdit nákup a zaplatit pomocí povolených mincí.
+
+Během vývoje byly procvičeny základní programovací konstrukce jazyka C#, zejména proměnné, pole, podmínky, cykly, metody a konstrukce `switch`.
+
+Důležitou součástí projektu bylo také ošetření chybných vstupů pomocí `int.TryParse()` a dalších kontrol.
+
+Program byl postupně upravován a jeho změny byly ukládány do GitHub repozitáře pomocí commitů.
+
+Výsledkem je jednoduchá konzolová aplikace, která splňuje stanovené požadavky projektu.
