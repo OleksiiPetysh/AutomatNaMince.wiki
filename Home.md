@@ -381,6 +381,34 @@ Musis zadat cislo!
 Zkus to znovu nebo zadej 0 pro zruseni.
 ```
 
+### 5.4 Dokumentace testování
+
+Následující snímky obrazovky dokumentují funkčnost programu při běžném používání i při zadání nesprávných vstupů.
+
+**Obrázek 1 – Hlavní menu programu**
+
+Zobrazení hlavního menu po spuštění aplikace.
+
+**Obrázek 2 – Nabídka produktů**
+
+Zobrazení dostupných produktů a jejich cen.
+
+**Obrázek 3 – Výběr a potvrzení produktu**
+
+Ukázka výběru produktu a potvrzení nákupu.
+
+**Obrázek 4 – Úspěšná platba**
+
+Ukázka vložení mincí, dokončení platby a zobrazení vrácené částky.
+
+**Obrázek 5 – Chybné zadání**
+
+Ukázka reakce programu na nesprávný vstup, například zadání textu místo čísla nebo nepovolené mince.
+
+**Obrázek 6 – Zrušení nákupu nebo platby**
+
+Ukázka zrušení nákupu nebo platby a vrácení vložených peněz.
+
 ---
 
 ## 6. Závěr projektu
