@@ -387,35 +387,28 @@ Následující snímky obrazovky dokumentují funkčnost programu při běžném
 
 **Obrázek 1 – Hlavní menu programu**
 
-Zobrazení hlavního menu po spuštění aplikace.
 <img width="706" height="408" alt="image" src="https://github.com/user-attachments/assets/d1506907-daea-4283-8b4b-ce7f1df3adb3" />
-
 
 **Obrázek 2 – Nabídka produktů**
 
-Zobrazení dostupných produktů a jejich cen.
 <img width="325" height="241" alt="image" src="https://github.com/user-attachments/assets/227e2ffb-bdfb-4813-aa05-e5988c07155a" />
-
 
 **Obrázek 3 – Výběr a potvrzení produktu**
 
-Ukázka výběru produktu a potvrzení nákupu.
 <img width="520" height="290" alt="image" src="https://github.com/user-attachments/assets/00aa4e63-61d8-4d9e-8f2a-4832d0a7e3ad" />
 
 **Obrázek 4 – Úspěšná platba**
 
-Ukázka vložení mincí, dokončení platby a zobrazení vrácené částky.
 <img width="442" height="295" alt="image" src="https://github.com/user-attachments/assets/6997f107-be3d-4bd9-914a-636a780e1eb4" />
 
 **Obrázek 5 – Chybné zadání**
 
-Ukázka reakce programu na nesprávný vstup, například zadání textu místo čísla nebo nepovolené mince.
 <img width="366" height="689" alt="image" src="https://github.com/user-attachments/assets/e1cc8a42-fe8c-4851-9912-672e22020982" />
 
 **Obrázek 6 – Zrušení nákupu nebo platby**
 
-Ukázka zrušení nákupu nebo platby a vrácení vložených peněz.
 <img width="287" height="578" alt="image" src="https://github.com/user-attachments/assets/a97fc53f-951e-4840-a9f9-a4b37de11ee1" />
+
 <img width="450" height="505" alt="image" src="https://github.com/user-attachments/assets/92d4a990-2b29-421f-839f-593eccea143a" />
 
 ---
