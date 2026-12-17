@@ -388,6 +388,8 @@ Následující snímky obrazovky dokumentují funkčnost programu při běžném
 **Obrázek 1 – Hlavní menu programu**
 
 Zobrazení hlavního menu po spuštění aplikace.
+<img width="706" height="408" alt="image" src="https://github.com/user-attachments/assets/d1506907-daea-4283-8b4b-ce7f1df3adb3" />
+
 
 **Obrázek 2 – Nabídka produktů**
 
